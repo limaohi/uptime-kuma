@@ -8,6 +8,7 @@ dist-ssr
 /data
 !/data/.gitkeep
 /data*
+/compute
 .vscode
 
 /private
@@ -25,3 +26,5 @@ extra/exe-builder/obj
 .vs
 .vscode
 .devcontainer
+.prisma-composer/
+.alchemy/
