@@ -21,6 +21,7 @@ import { initAdminFromEnv } from "./initial-admin";
 import { betterAuthSocketHandler } from "./socket-handlers/better-auth-socket-handler";
 import { loadEnvFile } from "node:process";
 import * as fs from "node:fs";
+import service from "./service.mjs";
 
 console.log("Welcome to Uptime Kuma");
 
@@ -118,7 +119,9 @@ const gracefulShutdown = require("http-graceful-shutdown");
 
 const { UptimeKumaServer } = require("./uptime-kuma-server");
 const server = UptimeKumaServer.getInstance();
-const io = (module.exports.io = server.io);
+const io = server.io;
+
+export { io };
 const app = server.app;
 
 log.debug("server", "Importing Monitor");
@@ -157,7 +160,9 @@ if (hostname) {
     log.info("server", "Custom hostname: " + hostname);
 }
 
-const port = config.port;
+// On Compute the port is reserved by the service declaration; outside it the
+// reserved param's default (3000) applies.
+const port = service.port();
 
 const disableFrameSameOrigin =
     !!process.env.UPTIME_KUMA_DISABLE_FRAME_SAMEORIGIN || args["disable-frame-sameorigin"] || false;
